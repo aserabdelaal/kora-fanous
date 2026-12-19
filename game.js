@@ -1426,7 +1426,7 @@ function togglePause() {
 
 /* ===== المشاركة والتثبيت ===== */
 function shareGame() {
-  const url = 'https://kora-fanous.surge.sh/';
+  const url = 'https://aserabdelaal.github.io/kora-fanous/';
   const text = 'لعبة كورة — العب كورة على موبايلك، مجانًا ومن غير حساب: ' + url;
   if (navigator.share) {
     navigator.share({ title: 'كورة', text: 'لعبة كورة على موبايلك', url }).catch(() => {});
