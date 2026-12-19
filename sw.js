@@ -1,4 +1,4 @@
-const CACHE = 'kora-v1';
+const CACHE = 'kora-v2';
 const ASSETS = [
   './',
   './index.html',
