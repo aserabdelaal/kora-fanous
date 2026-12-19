@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#08120e">
+<meta name="description" content="لعبة كورة على المتصفح: العب ضد الكمبيوتر أو مع صاحبك على نفس الموبايل، وفيها دوري كامل.">
+<title>كورة — لعبة كرة قدم</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="كورة">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="pitch"></canvas>
+
+  <div id="hud" class="hidden">
+    <button id="btn-pause" aria-label="إيقاف مؤقت">❚❚</button>
+    <div class="scorebox">
+      <span id="name-a">الأول</span>
+      <span id="score-a">٠</span>
+      <span class="sep">-</span>
+      <span id="score-b">٠</span>
+      <span id="name-b">التاني</span>
+      <div id="clockwrap"><span id="clock">٠:٠٠</span><span id="half-label">الشوط الأول</span></div>
+    </div>
+  </div>
+  <div id="commentary"></div>
+
+  <div id="touch" class="hidden">
+    <div id="zone-left"></div>
+    <div class="stick" id="stick1"><div class="knob" id="knob1"></div></div>
+    <div class="stick" id="stick2"><div class="knob" id="knob2"></div></div>
+    <button class="pbtn" id="btn-shoot">تسديد</button>
+    <button class="pbtn" id="btn-pass">تمرير</button>
+    <button class="pbtn" id="btn-tackle">تدخل</button>
+    <button class="pbtn" id="btn-shoot2">تسديد</button>
+    <button class="pbtn" id="btn-pass2">تمرير</button>
+    <button class="pbtn" id="btn-tackle2">تدخل</button>
+  </div>
+
+  <!-- القائمة -->
+  <div class="screen active" id="screen-menu">
+    <div class="card">
+      <div class="badge">لعبة كرة قدم على المتصفح</div>
+      <h1>كورة</h1>
+      <p class="sub">العب ضد الكمبيوتر أو اتنين على نفس الموبايل.<br>دوري كامل، تعليق عربي، وتشتغل من غير نت.</p>
+      <button class="btn primary" id="btn-quick">مباراة سريعة</button>
+      <button class="btn gold" id="btn-league">الدوري</button>
+      <button class="btn" id="btn-install">ثبّت اللعبة على الشاشة</button>
+      <button class="btn" id="btn-share">شارك اللعبة على واتساب</button>
+      <button class="btn ghost small" id="btn-settings">طريقة اللعب والإعدادات</button>
+    </div>
+  </div>
+
+  <!-- إعداد المباراة -->
+  <div class="screen" id="screen-setup">
+    <div class="card">
+      <h2 id="setup-title">اختر فريقك</h2>
+      <div id="team-grid"></div>
+      <div class="label">مستوى الكمبيوتر</div>
+      <div class="row" id="diff-row">
+        <button data-d="0">سهل</button>
+        <button data-d="1" class="sel">متوسط</button>
+        <button data-d="2">صعب</button>
+      </div>
+      <div class="label">مدة الشوط</div>
+      <div class="row" id="half-row">
+        <button data-m="1">دقيقة</button>
+        <button data-m="2" class="sel">دقيقتين</button>
+        <button data-m="3">٣ دقايق</button>
+      </div>
+      <div class="label">اللاعبين</div>
+      <div class="row" id="two-row">
+        <button data-p="1" class="sel">لاعب واحد</button>
+        <button data-p="2">اتنين على نفس الجهاز</button>
+      </div>
+      <button class="btn primary" id="setup-start">ابدأ المباراة</button>
+      <button class="btn ghost small" id="btn-setup-back">رجوع</button>
+    </div>
+  </div>
+
+  <!-- الدوري -->
+  <div class="screen" id="screen-league">
+    <div class="card">
+      <h2>الدوري</h2>
+      <div id="league-info"></div>
+      <table id="league-table"></table>
+      <button class="btn primary" id="btn-play-round">العب الجولة</button>
+      <button class="btn ghost small" id="btn-reset-league">ابدأ الدوري من الأول</button>
+      <button class="btn ghost small" id="btn-league-back">القائمة</button>
+    </div>
+  </div>
+
+  <!-- بين الشوطين -->
+  <div class="screen" id="screen-halftime">
+    <div class="card">
+      <h2>نهاية الشوط الأول</h2>
+      <p class="sub">خد نفسك، وبعدين نكمل الشوط التاني.</p>
+      <button class="btn primary" id="btn-second-half">ابدأ الشوط الثاني</button>
+    </div>
+  </div>
+
+  <!-- النتيجة -->
+  <div class="screen" id="screen-result">
+    <div class="card">
+      <div id="result-title">النتيجة</div>
+      <div id="result-score">٠ - ٠</div>
+      <div id="result-teams"></div>
+      <div id="result-stats"></div>
+      <button class="btn primary" id="btn-again">مباراة تانية</button>
+      <button class="btn gold hidden" id="btn-result-league">الترتيب والجولة اللي بعدها</button>
+      <button class="btn" id="btn-share3">شارك على واتساب</button>
+      <button class="btn ghost small" id="btn-result-menu">القائمة الرئيسية</button>
+    </div>
+  </div>
+
+  <!-- إيقاف مؤقت -->
+  <div class="screen" id="screen-pause">
+    <div class="card">
+      <h2>إيقاف مؤقت</h2>
+      <button class="btn primary" id="btn-resume">كمّل</button>
+      <button class="btn ghost small" id="btn-quit">اطلع للقائمة</button>
+    </div>
+  </div>
+
+  <!-- تعليمات -->
+  <div class="screen" id="help">
+    <div class="card">
+      <h2>طريقة اللعب</h2>
+      <ul>
+        <li><b>العصا</b> في الشمال تحت: تحرّك اللاعب.</li>
+        <li><b>تسديد</b>: اضغط وفضل ضاغط تشحن القوة، وسيب لما توصل للقوة اللي عايزها.</li>
+        <li><b>تمرير</b>: بتمرر للاعب اللي في اتجاه العصا. لو معاكش الكرة، بيغيّر اللاعب المتحكم فيه.</li>
+        <li><b>تدخل</b>: تاخد الكرة من الخصم.</li>
+        <li>على الكمبيوتر: الأسهم للحركة، <b>Z</b> تسديد، <b>X</b> تمرير، <b>C</b> تدخل.</li>
+        <li>للاعب التاني: <b>WASD</b> للحركة، <b>J</b> تسديد، <b>K</b> تمرير، <b>L</b> تدخل.</li>
+        <li>الكرة بترتد من الحيطة (كرة صالة)، والمرمى في النص يمين وشمال.</li>
+      </ul>
+      <label>الصوت<input type="checkbox" data-set="sound" checked></label>
+      <label>تعليق صوتي<input type="checkbox" data-set="voice"></label>
+      <button class="btn ghost small" id="btn-help-close">رجوع</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
