@@ -1,0 +1,19 @@
+{
+  "name": "كورة — لعبة كرة قدم",
+  "short_name": "كورة",
+  "description": "لعبة كورة على المتصفح: ضد الكمبيوتر أو اتنين على نفس الجهاز، ودوري كامل، وتشتغل من غير نت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08120e",
+  "theme_color": "#08120e",
+  "categories": ["games", "sports"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
